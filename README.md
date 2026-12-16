@@ -1,8 +1,8 @@
-# 🛰️ Optical Ground Station Network Map
+# Optical Ground Station Network Map
 
 **An interactive world map of real optical ground stations that shows which satellites can link two stations at the same time, and how cloud cover affects each link.**
 
-### 🌍 [**Open the live website →**](https://fatima-tu-zahrah.github.io/optical-ground-station-map/)
+### [**Open the live website**](https://fatima-tu-zahrah.github.io/optical-ground-station-map/)
 
 ![Website hero and live link count](docs/images/hero.png)
 
@@ -16,14 +16,14 @@ This website shows that trade-off. It places real optical ground stations on a w
 
 ## Features
 
-- 🗺️ **Interactive world map**: zoom, pan, and hover over a station for its details.
-- 📡 **14 real optical ground stations**, including ESA Tenerife, NASA OCTL, LCRD OGS-2 (Haleakalā), Palomar, DLR, NICT Tokyo, Matera, MéO, Mount Stromlo, Helmos, Skinakas, TeraNet, Graz and Zimmerwald.
-- 🛰️ **Satellites with laser terminals**: NASA LCRD, ESA EDRS-A and EDRS-C, Alphasat, the ISS, and Sentinel-2A/2B. You can add any other satellite by its NORAD ID.
-- 🔗 **Dual-link detection**: finds every satellite that is above the minimum elevation at two stations at once.
-- ☁️ **Cloud-weighted scoring**: each link is coloured by its chance of a clear sky at both ends.
-- ⏱️ **Timeline** from 12 hours ago to 48 hours ahead, with play and pause.
-- 🌗 Satellite footprints, ground tracks, and the night side of the Earth.
-- 📱 Works on desktop and mobile.
+- **Interactive world map**: zoom, pan, and hover over a station for its details.
+- **14 real optical ground stations**, including ESA Tenerife, NASA OCTL, LCRD OGS-2 (Haleakalā), Palomar, DLR, NICT Tokyo, Matera, MéO, Mount Stromlo, Helmos, Skinakas, TeraNet, Graz and Zimmerwald.
+- **Satellites with laser terminals**: NASA LCRD, ESA EDRS-A and EDRS-C, Alphasat, the ISS, and Sentinel-2A/2B. You can add any other satellite by its NORAD ID.
+- **Dual-link detection**: finds every satellite that is above the minimum elevation at two stations at once.
+- **Cloud-weighted scoring**: each link is coloured by its chance of a clear sky at both ends.
+- **Timeline** from 12 hours ago to 48 hours ahead, with play and pause.
+- Satellite footprints, ground tracks, and the night side of the Earth.
+- Works on desktop and mobile.
 
 ## Screenshots
 

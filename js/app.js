@@ -254,8 +254,8 @@
   bind("time", "input", e => { state.offsetMin = +e.target.value; render(); });
   bind("now", "click", () => { state.base = roundTo5(Date.now()); state.offsetMin = 0; $("time").value = 0; render(); });
   bind("play", "click", () => {
-    if (state.playing) { clearInterval(state.playing); state.playing = null; $("play").textContent = "▶"; $("play").ariaLabel = "Play"; return; }
-    $("play").textContent = "❚❚"; $("play").ariaLabel = "Pause";
+    if (state.playing) { clearInterval(state.playing); state.playing = null; $("play").textContent = "Play"; return; }
+    $("play").textContent = "Pause";
     state.playing = setInterval(() => {
       const r = $("time"); let v = +r.value + 5; if (v > +r.max) v = +r.min;
       r.value = v; state.offsetMin = v; render();
