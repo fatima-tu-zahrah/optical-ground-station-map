@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optical ground station network map</title>
+<meta name="claude:search" content="A website about the world's optical ground stations for laser satellite communication. Its interactive world map shows which satellites can see two stations at once and how cloud cover affects each link, followed by sections explaining the method, a station directory, the satellites and data sources. Dark night-sky style.">
+<meta name="description" content="World map of real optical ground stations showing which satellites can link two stations at the same time, with cloud cover affecting each link.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#top">OGS Network</a>
+  <div class="navlinks scroll">
+    <a href="#map-section">Map</a>
+    <a href="#how">How it works</a>
+    <a href="#stations">Stations</a>
+    <a href="#satellites">Satellites</a>
+    <a href="#data">Data</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Laser links to space only work when the sky is clear at both ends.</h1>
+    <p class="lead">This map tracks real optical ground stations around the world, finds every satellite that can see two of them at the same moment, and scores each link by the cloud forecast over both sites.</p>
+    <div class="summary" id="summary" aria-live="polite">Loading…</div>
+  </div>
+</header>
+
+<section class="mapsec" id="map-section" aria-label="Interactive map">
+  <div class="maplayout">
+    <div class="mapwrap">
+      <svg id="map" role="img" aria-label="World map of optical ground stations and satellite links"></svg>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--good)"></i>Clear link likely</span>
+        <span><i class="sw" style="background:var(--mid)"></i>Partly cloudy</span>
+        <span><i class="sw" style="background:var(--bad)"></i>Clouds likely block</span>
+        <span><i class="dot"></i>Ground station</span>
+      </div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+
+    <aside class="panel">
+      <div class="group">
+        <label for="mask">Minimum elevation <b id="maskVal">15°</b></label>
+        <input type="range" id="mask" min="5" max="40" step="1" value="15">
+        <label for="minp">Show links at least <b id="minpVal">0%</b> clear</label>
+        <input type="range" id="minp" min="0" max="90" step="5" value="0">
+        <label for="cloudMode">Cloud data</label>
+        <select id="cloudMode">
+          <option value="live">Live forecast (Open-Meteo)</option>
+          <option value="sim">Simulated weather</option>
+          <option value="clear">Ignore clouds</option>
+        </select>
+        <div class="checks">
+          <label><input type="checkbox" id="showFoot" checked> Footprints</label>
+          <label><input type="checkbox" id="showNight" checked> Night side</label>
+          <label><input type="checkbox" id="showLabels" checked> Labels</label>
+        </div>
+        <form id="addSat" class="add">
+          <input id="norad" inputmode="numeric" pattern="[0-9]{1,9}" placeholder="Add satellite by NORAD ID" aria-label="NORAD catalogue number">
+          <button type="submit">Add</button>
+        </form>
+      </div>
+      <h3>Dual links now</h3>
+      <ol class="links" id="links"></ol>
+      <h3>Tracked satellites</h3>
+      <ul class="sats" id="sats"></ul>
+    </aside>
+  </div>
+
+  <div class="timebar">
+    <button id="play" aria-label="Play">▶</button>
+    <button id="now">Now</button>
+    <input type="range" id="time" min="-720" max="2880" step="5" value="0" aria-label="Time offset">
+    <output id="timeLabel"></output>
+  </div>
+  <p class="status wrap" id="status"></p>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How a link is scored</h2>
+    <p class="lead">Radio links punch through cloud. Laser links don't, so where a ground station sits matters as much as what it can see.</p>
+    <ol class="steps">
+      <li><b>Find the satellite</b><span>Each satellite's position is computed from its latest orbital elements (TLE) with the SGP4 model, for any time you pick on the timeline.</span></li>
+      <li><b>Check the angle</b><span>A station can use a satellite only if it sits above the minimum elevation. Low angles mean more air and more turbulence, so 15° is the default.</span></li>
+      <li><b>Pair the stations</b><span>Whenever one satellite clears the elevation limit at two stations at once, those two stations can be joined through it. That is a dual link.</span></li>
+      <li><b>Weigh the clouds</b><span>The chance of a clear link is (1 − cloud at A) × (1 − cloud at B), using the hourly cloud-cover forecast at each site.</span></li>
+    </ol>
+    <p class="note">The cloud score is a simple proxy. Real availability also depends on cloud type, turbulence, daylight background and the terminal's link budget.</p>
+  </div>
+</section>
+
+<section class="band alt" id="stations">
+  <div class="wrap">
+    <h2>The ground stations</h2>
+    <p class="lead">Telescopes built or adapted for laser communication, quantum key distribution and satellite laser ranging. Most sit on mountains, above the worst of the weather.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Station</th><th>Location</th><th>Operator</th><th>Use</th><th>Altitude</th></tr></thead>
+        <tbody id="stationRows"></tbody>
+      </table>
+    </div>
+    <p class="note">Coordinates are approximate (about 1 km) and are for visualisation only.</p>
+  </div>
+</section>
+
+<section class="band" id="satellites">
+  <div class="wrap">
+    <h2>The satellites</h2>
+    <p class="lead">Geostationary relays sit still over one longitude and see a third of the planet, so they join many station pairs at once. Low-orbit satellites move fast and connect nearby stations for a few minutes per pass.</p>
+    <div class="cards" id="satCards"></div>
+  </div>
+</section>
+
+<section class="band alt" id="data">
+  <div class="wrap">
+    <h2>Data sources</h2>
+    <ul class="sources">
+      <li><b>Orbits</b> — live two-line elements from <a href="https://celestrak.org">CelesTrak</a>, propagated in the browser with <a href="https://github.com/shashwatak/satellite-js">satellite.js</a>. If CelesTrak can't be reached, approximate built-in orbits are used.</li>
+      <li><b>Clouds</b> — hourly cloud-cover forecast from <a href="https://open-meteo.com">Open-Meteo</a>, 24 hours back to 72 hours ahead. If it can't be reached, a simulated weather pattern is used.</li>
+      <li><b>Map</b> — Natural Earth country outlines via <a href="https://github.com/topojson/world-atlas">world-atlas</a>, drawn with <a href="https://d3js.org">D3</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot-site">
+  <div class="wrap">
+    <span>Optical Ground Station Network Map · open source under the MIT licence</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="vendor/satellite.min.js"></script>
+<script src="data/world-110m.js"></script>
+<script src="data/stations.js"></script>
+<script src="data/satellites.js"></script>
+<script src="js/orbits.js"></script>
+<script src="js/clouds.js"></script>
+<script src="js/site.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
